@@ -66,6 +66,21 @@ h6 {
   font-family: var(--font-montserrat), Montserrat, sans-serif;
 }
 
+/* Site-wide justified body copy.
+   Declared in the base layer so Tailwind's text-center / text-left / text-right
+   utilities still win wherever a block is deliberately aligned another way.
+   Headings are excluded — justifying a wrapped headline looks broken.
+   hyphens: auto keeps word spacing even instead of opening rivers of white
+   space, and relies on the lang attribute set on <html>. */
+@layer base {
+  p,
+  li,
+  blockquote {
+    text-align: justify;
+    hyphens: auto;
+  }
+}
+
 @layer utilities {
   .material-symbols-outlined {
     font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;

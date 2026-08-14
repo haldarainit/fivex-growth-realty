@@ -8,10 +8,6 @@ import {
   ToolFaqItem,
 } from '@/data/toolContentData';
 
-// Justified body copy with hyphenation, which keeps the word spacing even
-// instead of opening up rivers of white space between words.
-const PROSE = 'text-justify hyphens-auto';
-
 // ─── Table ───────────────────────────────────────────────────────────────────
 
 const InfoTable: React.FC<{ table: ContentTable }> = ({ table }) => (
@@ -71,9 +67,7 @@ const BulletList: React.FC<{ bullets: ContentBullet[] }> = ({ bullets }) => (
         </span>
         <div className="min-w-0">
           <p className="font-display font-bold text-sm text-primary leading-snug">{b.title}</p>
-          <p className={`text-sm text-on-surface-variant leading-relaxed mt-1 ${PROSE}`}>
-            {b.body}
-          </p>
+          <p className="text-sm text-on-surface-variant leading-relaxed mt-1">{b.body}</p>
         </div>
       </li>
     ))}
@@ -97,10 +91,7 @@ const Section: React.FC<{ section: ToolContentSection }> = ({ section }) => (
     </div>
 
     {section.paragraphs?.map((p) => (
-      <p
-        key={p.slice(0, 40)}
-        className={`text-sm text-on-surface-variant leading-relaxed mt-4 ${PROSE}`}
-      >
+      <p key={p.slice(0, 40)} className="text-sm text-on-surface-variant leading-relaxed mt-4">
         {p}
       </p>
     ))}
@@ -128,9 +119,7 @@ const FaqAccordion: React.FC<{ faqs: ToolFaqItem[] }> = ({ faqs }) => (
           </span>
         </summary>
         <div className="px-5 sm:px-6 pb-5 sm:pb-6 -mt-1">
-          <p
-            className={`text-sm text-on-surface-variant leading-relaxed whitespace-pre-line border-t border-outline-variant/25 pt-4 ${PROSE}`}
-          >
+          <p className="text-sm text-on-surface-variant leading-relaxed whitespace-pre-line border-t border-outline-variant/25 pt-4">
             {faq.answer}
           </p>
         </div>
@@ -251,7 +240,7 @@ export const ToolInfoSections: React.FC<{ content: ToolContent; toolTitle: strin
           {content.intro.paragraphs.map((p) => (
             <p
               key={p.slice(0, 40)}
-              className={`text-sm sm:text-base text-on-surface-variant leading-relaxed mb-4 ${PROSE}`}
+              className="text-sm sm:text-base text-on-surface-variant leading-relaxed mb-4"
             >
               {p}
             </p>
