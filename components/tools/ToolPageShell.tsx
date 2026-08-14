@@ -3,7 +3,9 @@ import Link from 'next/link';
 import Header from '@/components/sections/Header';
 import Footer from '@/components/sections/Footer';
 import ToolCard from '@/components/tools/ToolCard';
+import ToolInfoSections from '@/components/tools/ToolInfoSections';
 import { PropertyTool, propertyTools } from '@/data/toolsData';
+import { getToolContent } from '@/data/toolContentData';
 
 const ToolHero: React.FC<{ tool: PropertyTool }> = ({ tool }) => (
   <section className="relative bg-primary text-white overflow-hidden">
@@ -127,19 +129,26 @@ const RelatedTools: React.FC<{ currentSlug: string }> = ({ currentSlug }) => {
 export const ToolPageShell: React.FC<{
   tool: PropertyTool;
   children: React.ReactNode;
-}> = ({ tool, children }) => (
-  <>
-    <Header />
-    <main className="flex-grow pt-[72px] sm:pt-[84px]">
-      <ToolHero tool={tool} />
-      <div className="px-4 sm:px-8 lg:px-margin-desktop max-w-container-max mx-auto py-8 lg:py-10">
-        {children}
-      </div>
-      <RelatedTools currentSlug={tool.slug} />
-      <ToolCTA />
-    </main>
-    <Footer />
-  </>
-);
+}> = ({ tool, children }) => {
+  const content = getToolContent(tool.slug);
+
+  return (
+    <>
+      <Header />
+      <main className="flex-grow pt-[72px] sm:pt-[84px]">
+        <ToolHero tool={tool} />
+        <div className="px-4 sm:px-8 lg:px-margin-desktop max-w-container-max mx-auto py-8 lg:py-10">
+          {children}
+        </div>
+        {content && <ToolInfoSections content={content} toolTitle={tool.title} />}
+        <div className="pt-12">
+          <RelatedTools currentSlug={tool.slug} />
+        </div>
+        <ToolCTA />
+      </main>
+      <Footer />
+    </>
+  );
+};
 
 export default ToolPageShell;
