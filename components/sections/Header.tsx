@@ -12,6 +12,7 @@ import {
   CityOption,
   PropertyTypeOption,
 } from '@/data/megaMenuData';
+import { propertyTools, toolHref } from '@/data/toolsData';
 
 // ─── Mega Menu Dropdown (Updated with Client Specified Order & Titles) ──────
 
@@ -318,15 +319,17 @@ export const Header: React.FC = () => {
             <span className={`absolute bottom-0 left-0 h-0.5 bg-secondary rounded-full transition-all duration-300 ${pathname.startsWith('/csr') ? 'w-full' : 'w-0 group-hover:w-full'}`} />
           </Link>
 
-          {/* More Dropdown (Mission & Vision, Events, Awards) */}
+          {/* More Dropdown (Tools & Calculators + Company links) */}
           <div
             className="relative"
             onMouseEnter={handleMoreEnter}
             onMouseLeave={handleMoreLeave}
           >
             <button
-              className={`${getNavLinkClass(false)} flex items-center gap-0.5 cursor-pointer bg-transparent border-none`}
+              className={`${getNavLinkClass(pathname.startsWith('/tools'))} flex items-center gap-0.5 cursor-pointer bg-transparent border-none`}
               onClick={() => setMoreDropdownOpen((prev) => !prev)}
+              aria-expanded={moreDropdownOpen}
+              aria-haspopup="true"
             >
               More
               <span className={`material-symbols-outlined text-sm transition-transform duration-200 ${moreDropdownOpen ? 'rotate-180' : ''}`}>
@@ -341,57 +344,93 @@ export const Header: React.FC = () => {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 8 }}
                   transition={{ duration: 0.15 }}
-                  className="absolute top-full left-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-gray-100 overflow-hidden z-50 p-1.5 text-left"
+                  className="absolute top-full right-0 mt-2 w-[580px] max-w-[92vw] bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden z-50 text-left"
                 >
-                  <Link
-                    href="/about#certificates"
-                    className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-primary/80 hover:text-secondary hover:bg-secondary/5 transition-all"
-                  >
-                    <span className="material-symbols-outlined text-sm text-secondary">workspace_premium</span>
-                    Certificates &amp; Compliance
-                  </Link>
-                  <Link
-                    href="/about#mission-vision"
-                    className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-primary/80 hover:text-secondary hover:bg-secondary/5 transition-all"
-                  >
-                    <span className="material-symbols-outlined text-sm text-secondary">visibility</span>
-                    Mission &amp; Vision
-                  </Link>
-                  <Link
-                    href="/about#awards"
-                    className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-primary/80 hover:text-secondary hover:bg-secondary/5 transition-all"
-                  >
-                    <span className="material-symbols-outlined text-sm text-secondary">emoji_events</span>
-                    Awards &amp; Recognition
-                  </Link>
-                  <Link
-                    href="/csr#events"
-                    className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-primary/80 hover:text-secondary hover:bg-secondary/5 transition-all"
-                  >
-                    <span className="material-symbols-outlined text-sm text-secondary">event</span>
-                    Events &amp; CSR Drives
-                  </Link>
-                  <Link
-                    href="/team"
-                    className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-primary/80 hover:text-secondary hover:bg-secondary/5 transition-all"
-                  >
-                    <span className="material-symbols-outlined text-sm text-secondary">groups</span>
-                    Our Team
-                  </Link>
-                  <Link
-                    href="/partners"
-                    className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-primary/80 hover:text-secondary hover:bg-secondary/5 transition-all"
-                  >
-                    <span className="material-symbols-outlined text-sm text-secondary">handshake</span>
-                    Developer Partners
-                  </Link>
-                  <Link
-                    href="/testimonials"
-                    className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-primary/80 hover:text-secondary hover:bg-secondary/5 transition-all"
-                  >
-                    <span className="material-symbols-outlined text-sm text-secondary">format_quote</span>
-                    Testimonials
-                  </Link>
+                  <div className="grid grid-cols-1 sm:grid-cols-2">
+                    {/* Tools & Calculators */}
+                    <div className="bg-surface-container-low/60 p-3 border-r border-gray-100">
+                      <div className="flex items-center justify-between gap-2 px-2 mb-2">
+                        <p className="text-[10px] font-extrabold uppercase tracking-wider text-primary flex items-center gap-1.5">
+                          <span className="material-symbols-outlined text-sm text-secondary">calculate</span>
+                          Tools &amp; Calculators
+                        </p>
+                        <span className="text-[9px] font-extrabold uppercase tracking-wider bg-secondary/15 text-secondary px-1.5 py-0.5 rounded-full">
+                          Free
+                        </span>
+                      </div>
+
+                      <div className="space-y-0.5">
+                        {propertyTools.map((tool) => {
+                          const isActive = pathname === toolHref(tool);
+                          return (
+                            <Link
+                              key={tool.id}
+                              href={toolHref(tool)}
+                              onClick={() => setMoreDropdownOpen(false)}
+                              className={`flex items-start gap-2 px-2.5 py-2 rounded-lg transition-all group ${
+                                isActive
+                                  ? 'bg-secondary/15 text-secondary'
+                                  : 'text-primary/80 hover:text-secondary hover:bg-white'
+                              }`}
+                            >
+                              <span className="material-symbols-outlined text-base text-secondary flex-shrink-0 mt-0.5">
+                                {tool.icon}
+                              </span>
+                              <span className="min-w-0">
+                                <span className="block text-xs font-bold leading-tight">
+                                  {tool.shortTitle}
+                                </span>
+                                <span className="block text-[10px] text-on-surface-variant leading-snug mt-0.5 truncate">
+                                  {tool.tagline}
+                                </span>
+                              </span>
+                            </Link>
+                          );
+                        })}
+                      </div>
+
+                      <Link
+                        href="/tools"
+                        onClick={() => setMoreDropdownOpen(false)}
+                        className="flex items-center justify-center gap-1 mt-2 py-2 rounded-lg bg-primary text-white text-[10px] font-extrabold uppercase tracking-wider hover:bg-secondary transition-colors"
+                      >
+                        View All Tools
+                        <span className="material-symbols-outlined text-xs">arrow_forward</span>
+                      </Link>
+                    </div>
+
+                    {/* Company links */}
+                    <div className="p-3">
+                      <p className="text-[10px] font-extrabold uppercase tracking-wider text-primary flex items-center gap-1.5 px-2 mb-2">
+                        <span className="material-symbols-outlined text-sm text-secondary">apartment</span>
+                        Company
+                      </p>
+
+                      <div className="space-y-0.5">
+                        {[
+                          { href: '/about#certificates', icon: 'workspace_premium', label: 'Certificates & Compliance' },
+                          { href: '/about#mission-vision', icon: 'visibility', label: 'Mission & Vision' },
+                          { href: '/about#awards', icon: 'emoji_events', label: 'Awards & Recognition' },
+                          { href: '/csr#events', icon: 'event', label: 'Events & CSR Drives' },
+                          { href: '/team', icon: 'groups', label: 'Our Team' },
+                          { href: '/partners', icon: 'handshake', label: 'Developer Partners' },
+                          { href: '/testimonials', icon: 'format_quote', label: 'Testimonials' },
+                        ].map((item) => (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            onClick={() => setMoreDropdownOpen(false)}
+                            className="flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs font-semibold text-primary/80 hover:text-secondary hover:bg-secondary/5 transition-all"
+                          >
+                            <span className="material-symbols-outlined text-sm text-secondary flex-shrink-0">
+                              {item.icon}
+                            </span>
+                            <span className="truncate">{item.label}</span>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -468,6 +507,44 @@ export const Header: React.FC = () => {
                       </Link>
                     );
                   })}
+                </div>
+
+                {/* Tools & Calculators */}
+                <div className="mb-3">
+                  <p className="text-[10px] font-extrabold uppercase tracking-wider text-secondary px-1 mb-2 flex items-center gap-1.5">
+                    <span className="material-symbols-outlined text-sm">calculate</span>
+                    Tools &amp; Calculators
+                  </p>
+                  <div className="grid grid-cols-2 gap-2">
+                    {propertyTools.map((tool) => {
+                      const isActive = pathname === toolHref(tool);
+                      return (
+                        <Link
+                          key={tool.id}
+                          href={toolHref(tool)}
+                          onClick={() => setMenuOpen(false)}
+                          className={`flex items-center gap-1.5 py-2.5 px-2.5 rounded-xl text-[11px] font-semibold transition-all border ${
+                            isActive
+                              ? 'bg-secondary text-white border-secondary font-bold shadow-sm'
+                              : 'bg-white/5 text-white/90 border-white/10 hover:bg-white/15 hover:text-white'
+                          }`}
+                        >
+                          <span className="material-symbols-outlined text-sm text-secondary flex-shrink-0">
+                            {tool.icon}
+                          </span>
+                          <span className="truncate">{tool.shortTitle}</span>
+                        </Link>
+                      );
+                    })}
+                    <Link
+                      href="/tools"
+                      onClick={() => setMenuOpen(false)}
+                      className="flex items-center justify-center gap-1 py-2.5 px-2.5 rounded-xl text-[11px] font-extrabold bg-secondary/20 text-secondary border border-secondary/40 hover:bg-secondary/30 transition-all"
+                    >
+                      View All
+                      <span className="material-symbols-outlined text-xs">arrow_forward</span>
+                    </Link>
+                  </div>
                 </div>
 
                 {/* Quick City Links in Clean 2 Columns */}

@@ -7,6 +7,7 @@ import PartnersStrip from "@/components/home/PartnersStrip";
 import TestimonialsSlider from "@/components/home/TestimonialsSlider";
 import FaqSection from "@/components/sections/FaqSection";
 import WhyChooseUsSection from "@/components/sections/WhyChooseUsSection";
+import ToolsSection from "@/components/home/ToolsSection";
 import CorporateDirectorySection from "@/components/home/CorporateDirectorySection";
 import ContactSection from "@/components/sections/ContactSection";
 import Footer from "@/components/sections/Footer";
@@ -27,6 +28,7 @@ export default function Home() {
         <FeaturedPropertiesSection />
         <PartnersStrip />
         <WhyChooseUsSection />
+        <ToolsSection />
         <CorporateDirectorySection />
         <TestimonialsSlider />
         <FaqSection />

@@ -153,12 +153,20 @@ export const footerData = {
     { label: 'Home Loans & Legal', href: '/services#legal' },
   ],
   quickLinks: [
+    { label: 'Tools & Calculators', href: '/tools' },
     { label: 'Gallery', href: '/gallery' },
     { label: 'Blog', href: '/blog' },
     { label: 'Testimonials', href: '/testimonials' },
     { label: 'FAQ', href: '/faq' },
     { label: 'Contact Us', href: '/contact' },
     { label: 'Developer Partners', href: '/partners' },
+  ],
+  tools: [
+    { label: 'Buy vs Rent Calculator', href: '/tools/buy-vs-rent-calculator' },
+    { label: 'Online Property Valuation', href: '/tools/online-property-valuation' },
+    { label: 'Vastu Calculator', href: '/tools/vastu-calculator' },
+    { label: 'Affordability Calculator', href: '/tools/affordability-calculator' },
+    { label: 'Rent Agreement', href: '/tools/rent-agreement' },
   ],
   legal: [
     { label: 'Privacy Policy', href: '/privacy-policy' },

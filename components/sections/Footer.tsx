@@ -219,6 +219,29 @@ export const Footer: React.FC = () => {
         </div>
       </div>
 
+      {/* Free Tools Strip */}
+      <div className="border-t border-white/10">
+        <div className="px-4 sm:px-6 lg:px-14 max-w-[1440px] mx-auto py-5 flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-6">
+          <div className="flex items-center gap-2 flex-shrink-0">
+            <span className="material-symbols-outlined text-secondary text-lg">calculate</span>
+            <h4 className="text-white font-extrabold text-xs uppercase tracking-widest whitespace-nowrap">
+              Free Tools
+            </h4>
+          </div>
+          <div className="flex flex-wrap gap-x-5 gap-y-2">
+            {footerData.tools.map(({ label, href }) => (
+              <Link
+                key={href}
+                href={href}
+                className="text-white/70 text-xs hover:text-secondary transition-colors font-medium"
+              >
+                {label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+
       {/* RERA & Bottom Legal Bar */}
       <div className="border-t border-white/10 bg-black/30 py-6">
         <div className="px-4 sm:px-6 lg:px-14 max-w-[1440px] mx-auto flex flex-col lg:flex-row items-center justify-between gap-4">
