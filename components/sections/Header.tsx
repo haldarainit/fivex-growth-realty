@@ -359,7 +359,7 @@ export const Header: React.FC = () => {
                         </span>
                       </div>
 
-                      <div className="space-y-0.5">
+                      <div className="space-y-0.5 max-h-[380px] overflow-y-auto scrollbar-thin pr-1">
                         {propertyTools.map((tool) => {
                           const isActive = pathname === toolHref(tool);
                           return (

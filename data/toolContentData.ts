@@ -1018,6 +1018,746 @@ export const toolContent: Record<string, ToolContent> = {
       },
     ],
   },
+
+  // ─── Stamp Duty Calculator ─────────────────────────────────────────────
+  'stamp-duty-calculator': {
+    intro: {
+      heading: 'Understanding Stamp Duty & Property Registration in India',
+      paragraphs: [
+        'Stamp duty and registration charges constitute the single largest mandatory closing cost when purchasing immovable property in India. Levied under the Indian Stamp Act, 1899 and respective state amendments, stamp duty is a legal tax paid to the state government to validate the transfer of property ownership in public land records.',
+        'Because stamp duty is a state subject, rates vary considerably across India — ranging from 4% in Delhi for women to 7% in Uttar Pradesh and Haryana, plus an additional 1% to 2% in registration fees. Crucially, stamp duty must be paid entirely out of pocket from the buyer’s own savings, as banks are legally barred under RBI guidelines from funding statutory taxes within a home loan.',
+        'This calculator computes the precise stamp duty, registration fee, and municipal cess across all Indian states, incorporates female buyer concessions, and calculates circle rate minimums so you never face shortfalls at the sub-registrar office.',
+      ],
+    },
+    sections: [
+      {
+        id: 'state-rates-comparison',
+        heading: 'Stamp Duty & Registration Rates by State (2025)',
+        icon: 'table_chart',
+        paragraphs: [
+          'State governments periodically revise stamp duty rates and gender concessions to stimulate female property ownership and urban development. Below are the prevailing rates for major states.',
+        ],
+        table: {
+          caption: 'Prevailing Stamp Duty & Registration Rates across Indian States',
+          headers: ['State / Region', 'Male Buyer', 'Female Buyer', 'Joint Ownership', 'Registration Fee'],
+          rows: [
+            ['Uttar Pradesh (Noida / Gr. Noida)', '7.0%', '6.0% (1% Rebate)', '6.5%', '1.0% of property value'],
+            ['Haryana (Gurugram / Faridabad)', '7.0% (Urban)', '5.0% (2% Rebate)', '6.0%', 'Tiered fixed fee (Max ₹50,000)'],
+            ['Delhi (NCT)', '6.0%', '4.0% (2% Rebate)', '5.0%', '1.0% of property value'],
+            ['Maharashtra (Mumbai / Pune)', '6.0% (incl. 1% Metro Cess)', '5.0% (1% Rebate)', '5.5%', '1.0% (Capped at ₹30,000)'],
+            ['Karnataka (Bengaluru)', '5.0% + 12% Cess/Surcharge', '5.0% + 12% Cess', '5.0% + 12% Cess', '1.0% of property value'],
+            ['Telangana (Hyderabad)', '6.0% (Stamp + Transfer Duty)', '6.0%', '6.0%', '0.5% of property value'],
+            ['Tamil Nadu (Chennai)', '7.0%', '7.0%', '7.0%', '2.0% of property value'],
+            ['Rajasthan (Jaipur / Bhiwadi)', '6.0% + 20% Surcharge', '5.0% + 20% Surcharge', '5.5% + Surcharge', '1.0% (Max ₹4 Lakh)'],
+            ['Gujarat (Ahmedabad / GIFT City)', '4.9%', '4.9%', '4.9%', '1.0% (0% for Women - 100% Exempt)'],
+          ],
+        },
+      },
+      {
+        id: 'gender-benefits',
+        heading: 'Women Buyer Concessions & Tax Incentives',
+        icon: 'female',
+        paragraphs: [
+          'Most Indian states offer significant stamp duty concessions (typically 1% to 2%) when a residential property is registered in the name of a woman, or jointly with a woman as the primary or co-owner.',
+        ],
+        bullets: [
+          {
+            title: 'Substantial Capital Savings',
+            body: 'On a ₹1.5 Crore apartment in Gurugram, a male buyer pays 7% stamp duty (₹10.5 Lakh), whereas a female buyer pays 5% (₹7.5 Lakh), saving an immediate ₹3 Lakh at registration.',
+          },
+          {
+            title: 'Lower Home Loan Interest Rates',
+            body: 'Leading public and private sector banks (SBI, HDFC, ICICI) offer a 5 to 10 bps (0.05% - 0.10%) discount on home loan interest rates for female primary borrowers.',
+          },
+          {
+            title: 'Doubled Tax Benefits on Joint Registration',
+            body: 'When registered jointly by a husband and wife who are co-borrowers on the home loan, both can claim up to ₹2 Lakh each under Section 24(b) (₹4 Lakh total) and up to ₹1.5 Lakh each under Section 80C (₹3 Lakh total).',
+          },
+        ],
+      },
+      {
+        id: 'circle-rate-mechanics',
+        heading: 'Agreement Value vs. Circle Rate Valuation',
+        icon: 'balance',
+        paragraphs: [
+          'Stamp duty is legally payable on whichever is higher: the actual transaction/agreement value or the government-notified minimum circle rate (also known as guidance value or ready reckoner rate).',
+          'If the circle rate exceeds the sale price, stamp duty must still be paid on the higher circle rate. Furthermore, under Section 56(2)(x) of the Income Tax Act, the differential amount between the circle rate and the sale price is treated as taxable "income from other sources" in the hands of the buyer if the gap exceeds 10%.',
+        ],
+      },
+      {
+        id: 'tax-deduction-80c',
+        heading: 'Income Tax Deductions on Stamp Duty',
+        icon: 'savings',
+        bullets: [
+          {
+            title: 'Section 80C Claim',
+            body: 'Under Section 80C of the Income Tax Act (Old Tax Regime), buyers can claim a tax deduction of up to ₹1,50,000 for stamp duty and registration fees paid during the financial year of purchase.',
+          },
+          {
+            title: 'One-Time Deduction Window',
+            body: 'This deduction can only be claimed in the financial year in which the stamp duty was actually paid. It cannot be carried forward to subsequent assessment years.',
+          },
+          {
+            title: 'Lock-in Period Condition',
+            body: 'The property must not be sold within 5 years of taking possession. If sold before 5 years, all Section 80C deductions claimed for stamp duty will be revoked and added back to your taxable income in the year of sale.',
+          },
+        ],
+      },
+      {
+        id: 'e-stamping-process',
+        heading: 'The E-Stamping & Registration Workflow',
+        icon: 'verified_user',
+        paragraphs: [
+          'Physical non-judicial stamp papers have been largely replaced across India with secure SHCIL (Stock Holding Corporation of India Limited) E-Stamping and State Government Revenue Portals (such as IGRSUP in UP and Jamabandi in Haryana).',
+        ],
+        bullets: [
+          {
+            title: '1. Drafting the Conveyance / Sale Deed',
+            body: 'Drafting the final deed incorporating clear title history, consideration amount, PAN numbers, property boundaries, and RERA registration details.',
+          },
+          {
+            title: '2. Generating E-Stamp Certificate',
+            body: 'Purchasing the digital e-stamp certificate from authorized bank branches or online SHCIL portals bearing a unique certificate identifier and QR code.',
+          },
+          {
+            title: '3. Paying Registration Fees Online',
+            body: 'Paying statutory registration fees via the state treasury portal and booking an appointment slot at the jurisdictional Sub-Registrar Office (SRO).',
+          },
+          {
+            title: '4. Biometric Execution at Sub-Registrar',
+            body: 'Physical appearance of Buyer, Seller, and two witnesses with Aadhaar verification and thumb impression capture at the Sub-Registrar office.',
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'What is stamp duty and why is it mandatory?',
+        answer:
+          'Stamp duty is a statutory tax levied by state governments under the Indian Stamp Act, 1899 on real estate transaction documents. Paying stamp duty legally validates property ownership and ensures the Sale Deed is admissible as valid evidence in a court of law. Without paying full stamp duty, the property cannot be registered in government land records.',
+      },
+      {
+        question: 'How is stamp duty calculated on property in Uttar Pradesh (Noida / Greater Noida)?',
+        answer:
+          'In Uttar Pradesh, the standard stamp duty is 7% for male buyers and 6% for female buyers (1% rebate). For joint ownership (male + female), the rate is 6.5%. An additional 1% of the property value is charged as the registration fee. The duty is calculated on the higher of the agreed sale consideration or the total circle rate value.',
+      },
+      {
+        question: 'What is the stamp duty rate in Haryana (Gurugram / Faridabad)?',
+        answer:
+          'In Haryana urban municipal areas (like Gurugram), stamp duty is 7% for male buyers, 5% for female buyers (2% rebate), and 6% for joint ownership. In rural/panchayat areas, the rate is 5% for men and 3% for women. Unlike other states with a 1% registration fee, Haryana charges a tiered fixed registration fee capped at ₹50,000 for properties valued above ₹25 Lakh.',
+      },
+      {
+        question: 'Can stamp duty be included in my bank home loan?',
+        answer:
+          'No. As per Reserve Bank of India (RBI) regulatory directives, commercial banks and NBFCs are strictly prohibited from funding stamp duty, registration fees, and other statutory taxes within the sanctioned home loan. The buyer must fund 100% of the stamp duty from their own personal savings prior to registry.',
+      },
+      {
+        question: 'What happens if I pay stamp duty below the circle rate?',
+        answer:
+          'If you register a property below the government circle rate, the Sub-Registrar will initiate a deficit stamp duty recovery proceeding with penalties under Section 47A. Additionally, under Section 56(2)(x) of the Income Tax Act, the difference between the circle rate and transaction price is treated as taxable income in the buyer’s hands.',
+      },
+      {
+        question: 'Can I claim tax deduction for stamp duty under Section 80C?',
+        answer:
+          'Yes. Under Section 80C of the Income Tax Act (Old Tax Regime), an individual or HUF can claim a deduction of up to ₹1.5 Lakh for stamp duty and registration fees paid during the financial year of purchase. If buying jointly, both co-owners can claim up to ₹1.5 Lakh each, provided they contributed toward the payment.',
+      },
+      {
+        question: 'Is stamp duty refundable if the property deal is cancelled?',
+        answer:
+          'Yes, in most states, unutilized e-stamps can be surrendered for a refund within 6 months from the date of purchase, subject to an administrative deduction of 10% to 20% by the State Revenue Department. Once a Sale Deed is formally registered at the Sub-Registrar, stamp duty cannot be refunded.',
+      },
+      {
+        question: 'What is the difference between Stamp Duty and Registration Fee?',
+        answer:
+          'Stamp duty is a tax on the legal transfer deed that confers property ownership validity, typically ranging from 4% to 7% of property value. The registration fee is a processing fee paid to the Sub-Registrar Office for archiving the deed into public land records, usually 1% or a capped amount.',
+      },
+      {
+        question: 'Do resale properties attract GST along with stamp duty?',
+        answer:
+          'No. Resale properties and ready-to-move properties with an Occupancy Certificate (OC) are completely exempt from Goods and Services Tax (GST). Buyers only pay Stamp Duty and Registration fees. GST (5% for standard residential, 1% for affordable) applies only to under-construction properties.',
+      },
+      {
+        question: 'How do I purchase e-stamp paper online?',
+        answer:
+          'E-stamp certificates can be generated online through the official Stock Holding Corporation of India Limited (SHCIL) portal (shcilestamp.com) or authorized bank branches (SBI, PNB, Canara Bank, HDFC) and state revenue portals by entering buyer/seller details, PAN numbers, and property identification.',
+      },
+    ],
+  },
+
+  // ─── Property Rates & Trends ───────────────────────────────────────────
+  'property-rates': {
+    intro: {
+      heading: 'Real Estate Price Trends & Micro-Market Intelligence',
+      paragraphs: [
+        'Real estate pricing in India is intensely localized. Two residential complexes separated by just three kilometers can command a 40% price difference based on metro connectivity, developer delivery track record, master plan density, and infrastructure milestones.',
+        'FiveX Growth Realty’s Property Rates & Price Trends tool aggregates actual registered transaction values, builder price revisions, and secondary market resale figures across key micro-markets in Delhi NCR, Noida, Greater Noida, Yamuna Expressway, and Gurugram.',
+        'Use this tool to track quarterly rate movements, 1-year, 3-year, and 5-year CAGR appreciation trajectories, gross rental yields, and benchmark project rate cards before negotiating your next property acquisition.',
+      ],
+    },
+    sections: [
+      {
+        id: 'appreciation-drivers',
+        heading: 'What Drives Real Estate Appreciation in NCR',
+        icon: 'trending_up',
+        bullets: [
+          {
+            title: 'Infrastructure Catalysts & Commute Corridors',
+            body: 'Mega projects like Noida International Airport (Jewar), Dwarka Expressway, FNG Corridor, and Delhi-Mumbai Expressway fundamentally compress travel times and catalyze 15% to 25% annualized price surges.',
+          },
+          {
+            title: 'Commercial Density & Job Creation',
+            body: 'Micro-markets proximate to operational Grade-A tech parks (Advant Navis, DLF Cyber City, Sector 62 IT Hub) sustain consistent 3.5% to 4.5% rental yields and strong end-user absorption.',
+          },
+          {
+            title: 'Low-Density vs. High-Density Master Plans',
+            body: 'Sectors designed with 70–80% open green space and lower Floor Area Ratio (such as Sector 150 Noida) appreciate faster in the luxury resale market than congested high-density layouts.',
+          },
+          {
+            title: 'Developer Tier & Construction Quality',
+            body: 'Grade A developers with zero debt and timely delivery track records command a 15% to 20% premium over regional builders due to buyer flight to safety.',
+          },
+        ],
+      },
+      {
+        id: 'ncr-rates-table',
+        heading: 'Micro-Market Benchmark Rates & Rental Yields',
+        icon: 'dataset',
+        paragraphs: [
+          'A comparative benchmark of average rates per square foot, 3-year capital growth, and gross rental yields across prominent Delhi NCR growth corridors.',
+        ],
+        table: {
+          caption: 'Delhi NCR Micro-Market Rate Card (2024–2025)',
+          headers: ['Micro-Market / Sector', 'Avg. Price (₹/sq.ft)', 'Price Range (₹/sq.ft)', '3-Year Growth', 'Gross Rental Yield'],
+          rows: [
+            ['Noida Sector 150 (Expressway)', '₹11,200', '₹9,500 – ₹14,800', '+52.0%', '3.4%'],
+            ['Noida Sector 137 (Metro Corridor)', '₹8,400', '₹7,200 – ₹10,200', '+38.5%', '3.8%'],
+            ['Noida Sector 75 – 78 (Central)', '₹9,600', '₹8,100 – ₹12,400', '+44.0%', '3.9%'],
+            ['Noida Extension (TechZone 4)', '₹6,800', '₹5,400 – ₹8,800', '+58.0%', '4.2%'],
+            ['Pari Chowk & Greater Noida Alpha', '₹6,200', '₹4,800 – ₹8,200', '+41.0%', '4.5%'],
+            ['Yamuna Expressway (YEIDA Sectors)', '₹7,800', '₹5,900 – ₹11,500', '+88.0%', '2.8%'],
+            ['Golf Course Road (Gurugram)', '₹21,500', '₹16,000 – ₹38,000', '+72.0%', '2.7%'],
+            ['Dwarka Expressway (Gurugram)', '₹14,500', '₹11,000 – ₹21,000', '+79.0%', '3.2%'],
+            ['Indirapuram / Vaishali (Ghaziabad)', '₹7,600', '₹6,200 – ₹9,800', '+36.0%', '4.1%'],
+          ],
+        },
+      },
+      {
+        id: 'carpet-vs-super',
+        heading: 'Pricing Discrepancies: Carpet Area vs. Super Area',
+        icon: 'square_foot',
+        paragraphs: [
+          'Under RERA regulations, all developers must price and sell units on RERA Carpet Area. However, legacy resale listings and brokers frequently quote rates on Super Built-Up Area (which includes common lobbies, clubhouses, and elevators).',
+          'A flat listed at ₹7,000 per sq.ft super area with 35% loading actually costs ₹10,769 per sq.ft of real usable carpet area. Always calculate the net price on carpet area to perform apples-to-apples price comparisons.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How are property rates determined in a micro-market?',
+        answer:
+          'Property rates are governed by supply-demand dynamics, circle rate baselines, infrastructure connectivity (metro, expressways, airports), civic amenities (schools, hospitals), master-plan density, and developer brand equity. Secondary market rates reflect actual registry data from the Sub-Registrar Office.',
+      },
+      {
+        question: 'Which corridor in Delhi NCR has the highest capital growth potential?',
+        answer:
+          'Yamuna Expressway (YEIDA sectors) and Dwarka Expressway have recorded the highest 3-year growth (+75% to +88%) driven by Jewar Airport commercial operations, Film City development, and seamless IGI Airport connectivity. In Noida, Sector 150 and Sector 140A are leading commercial and residential growth.',
+      },
+      {
+        question: 'What is a healthy rental yield for residential property in NCR?',
+        answer:
+          'Residential rental yields in NCR typically range from 2.8% to 4.5% gross. High-density family hubs like Greater Noida West (Noida Extension) and Indirapuram offer the highest rental yields (4.0% – 4.5%), while ultra-luxury corridors like Golf Course Road yield lower percentages (2.5% – 3.0%) but deliver immense capital growth.',
+      },
+      {
+        question: 'Why do rates vary between two towers in the same society?',
+        answer:
+          'Factors such as Floor Rise Charges (PLC), park-facing vs. road-facing orientation, corner unit ventilation, penthouse specifications, and tower possession phase cause 10% to 20% price variations within the exact same project.',
+      },
+      {
+        question: 'How often are circle rates revised in Noida and Gurugram?',
+        answer:
+          'State revenue departments review circle rates annually (typically in August in UP and April/October in Haryana). When circle rates rise, stamp duty costs increase and property base valuations adjust upward.',
+      },
+      {
+        question: 'What is CAGR in real estate price trends?',
+        answer:
+          'Compound Annual Growth Rate (CAGR) measures the geometric mean annualized rate of return on property price appreciation over a multi-year period (e.g. 3 or 5 years), smoothing out temporary quarterly market fluctuations.',
+      },
+    ],
+  },
+
+  // ─── Price Heatmap ─────────────────────────────────────────────────────
+  'price-heatmap': {
+    intro: {
+      heading: 'Visualizing Real Estate Dynamics Across Delhi NCR',
+      paragraphs: [
+        'Traditional property listings give you isolated numbers, but they fail to show the bigger geographic picture. A price heatmap visualizes price clusters, affordability belts, high-yield zones, and rapid-growth infrastructure corridors at a single glance.',
+        'Whether you are an investor looking for high rental yield (>4%) in student/IT zones or an end-user searching for a green family neighborhood under ₹10,000/sq.ft, this visual heatmap categorizes sectors across Noida, Greater Noida, Yamuna Expressway, Gurugram, and Ghaziabad.',
+        'Toggle between Capital Value, Rental Yield, and 3-Year Appreciation metrics to uncover undervalued micro-markets primed for next-stage growth.',
+      ],
+    },
+    sections: [
+      {
+        id: 'how-to-read-heatmap',
+        heading: 'How to Read the Real Estate Heatmap',
+        icon: 'palette',
+        bullets: [
+          {
+            title: 'Gold / Burgundy Zones (Ultra Luxury & Prime Core)',
+            body: 'Established luxury nodes (₹15,000 – ₹40,000+/sq.ft) like Golf Course Road and Central Noida with low rental yields (2.5% - 3.0%) but immense capital resilience.',
+          },
+          {
+            title: 'Emerald Green Zones (High Yield & Rental Demand)',
+            body: 'Affordable and mid-market hubs (₹5,500 – ₹9,000/sq.ft) like Noida Extension and Sector 137 delivering 3.8% – 4.5% rental yields driven by working professionals.',
+          },
+          {
+            title: 'Cyan / Electric Blue Zones (Hyper-Growth Corridors)',
+            body: 'Infrastructure-fueled sectors along Yamuna Expressway and Dwarka Expressway showing 50%+ 3-year capital appreciation.',
+          },
+        ],
+      },
+      {
+        id: 'heatmap-investment-strategies',
+        heading: 'Strategic Real Estate Playbooks by Zone',
+        icon: 'psychology',
+        table: {
+          caption: 'Investment Strategy Matrix Based on Heatmap Metrics',
+          headers: ['Target Strategy', 'Recommended Heatmap Zones', 'Typical Budget', 'Expected Return Horizon'],
+          rows: [
+            ['High Rental Cash Flow', 'Noida Extension, Sector 137, Indirapuram', '₹45L – ₹90L', '3.8% – 4.5% yield + 8% annual appreciation'],
+            ['Aggressive Capital Growth', 'Yamuna Expressway (YEIDA), Sector 150', '₹70L – ₹2 Cr', '15% – 25% CAGR over 5–7 year horizon'],
+            ['Wealth Preservation & Luxury', 'Golf Course Ext, DLF Phase 5, Central Noida', '₹3 Cr – ₹15 Cr+', 'Stable prime asset with high liquidity'],
+            ['Early Infrastructure Entry', 'New Noida, Jewar Airport Aerocity, FNG', '₹35L – ₹80L', 'Pre-possession appreciation around milestone openings'],
+          ],
+        },
+      },
+    ],
+    faqs: [
+      {
+        question: 'What is a real estate price heatmap?',
+        answer:
+          'A price heatmap is an interactive data visualization tool that color-codes geographical micro-markets based on numerical values such as average price per square foot, gross rental yield percentage, or historical appreciation rate.',
+      },
+      {
+        question: 'How do I use the heatmap to find high-yield rental properties?',
+        answer:
+          'Select the "Rental Yield (%)" metric toggle. Areas shaded in emerald green indicate localities where annual rental returns exceed 3.8% of the property value, such as Noida Extension, Sector 137, and Pari Chowk.',
+      },
+      {
+        question: 'Why are rental yields lower in ultra-luxury sectors?',
+        answer:
+          'In ultra-luxury areas (like Golf Course Road, Gurugram), property purchase prices increase faster than monthly rental rates can keep up, causing gross yield percentages (2.5%–3.0%) to compress even though absolute monthly rents are substantial.',
+      },
+      {
+        question: 'How frequently are heatmap values updated?',
+        answer:
+          'FiveX Growth Realty updates micro-market pricing data on a quarterly basis using registered sales deed data, developer pricing sheets, and live verified inventory.',
+      },
+    ],
+  },
+
+  // ─── Buyer Guide ───────────────────────────────────────────────────────
+  'buyer-guide': {
+    intro: {
+      heading: 'The Definitive Indian Home Buyer’s Master Roadmap',
+      paragraphs: [
+        'Purchasing a home in India is one of the most financially and emotionally significant decisions of your life. Yet, a vast number of buyers navigate the complex journey without a structured process — exposing themselves to delayed possession, hidden fees, illegal title defects, and unfavorable payment plans.',
+        'This comprehensive 8-stage interactive Buyer Guide provides the exact playbook used by seasoned real estate advisors: from early financial stress-testing and RERA verification to negotiating builder payment plans, conducting 30-point possession snagging, and registering your legal title.',
+        'Follow each stage sequentially and use the interactive checklist to ensure total due diligence before signing any agreement or transferring funds.',
+      ],
+    },
+    sections: [
+      {
+        id: 'eight-stages',
+        heading: 'The 8 Stages of Property Acquisition',
+        icon: 'alt_route',
+        bullets: [
+          {
+            title: 'Stage 1: Financial Feasibility & Real Budgeting',
+            body: 'Calculate all-in budget including 20% down payment, 7% stamp duty, 5% GST, interior furnishings, and maintain an untouched 6-month emergency reserve.',
+          },
+          {
+            title: 'Stage 2: Micro-Market & Locality Due Diligence',
+            body: 'Assess water supply, electricity backup reliability, traffic bottlenecks, master-plan zoning, and social infrastructure (schools, healthcare) within a 5 km radius.',
+          },
+          {
+            title: 'Stage 3: Builder Track Record & RERA Scrutiny',
+            body: 'Verify the mandatory UP-RERA / HRERA registration number, check past delivery timelines, promoter debt levels, and review verified quarterly progress reports.',
+          },
+          {
+            title: 'Stage 4: Legal Title & Encumbrance Verification',
+            body: 'Demand the 30-year chain of title, master layout sanction, environmental clearance, fire NOC, and bank approval (APF) code.',
+          },
+          {
+            title: 'Stage 5: Payment Plan Selection & Builder Negotiation',
+            body: 'Compare Construction-Linked Plans (CLP), Subvention / No-EMI schemes, and Time-Linked plans. Negotiate free car parking or PLC waivers.',
+          },
+          {
+            title: 'Stage 6: Home Loan Sanction & Disbursement',
+            body: 'Compare repo-linked floating rate loans across public and private lenders. Ensure loan sanction prior to paying the 10% booking advance.',
+          },
+          {
+            title: 'Stage 7: Agreement to Sale (ATS) Vetting',
+            body: 'Ensure the Builder-Buyer Agreement contains symmetrical penalty clauses for delays, unambiguous carpet area definitions, and zero forfeiture traps.',
+          },
+          {
+            title: 'Stage 8: Pre-Possession Snagging & Sub-Registrar Registration',
+            body: 'Conduct a thorough civil, plumbing, electrical, and measurement inspection before issuing the final disbursement and executing the registered Sale Deed.',
+          },
+        ],
+      },
+      {
+        id: 'essential-checklist',
+        heading: 'Essential Document Verification Checklist',
+        icon: 'checklist',
+        table: {
+          caption: 'Mandatory Documents to Inspect Before Buying Property',
+          headers: ['Document Name', 'Issuing Authority', 'What It Proves'],
+          rows: [
+            ['RERA Registration Certificate', 'State RERA Authority', 'Project is approved and legally authorized for sale'],
+            ['Title Deed / Mother Deed', 'Sub-Registrar Office', 'Legal ownership history for past 30 years with clear chain of transfer'],
+            ['Sanctioned Building Plan', 'Development Authority (NOIDA/YEIDA/DDA)', 'Approved floors, FAR limits, and structural compliance'],
+            ['Encumbrance Certificate (EC)', 'Sub-Registrar Office', 'Property is free from legal dues, mortgages, or court attachments'],
+            ['Occupancy Certificate (OC)', 'Local Municipal Authority', 'Building is fit for habitation; civic water/power connections enabled'],
+            ['No Objection Certificates (NOCs)', 'Fire, Airport, Pollution Board', 'Environmental and safety clearances'],
+            ['Bank Approval (APF Code)', 'Leading Banks (SBI, HDFC, ICICI)', 'Bank has vetted legal title and approved property for loans'],
+          ],
+        },
+      },
+      {
+        id: 'red-flags',
+        heading: 'Critical Red Flags to Watch Out For',
+        icon: 'warning',
+        bullets: [
+          {
+            title: 'Pre-launch or "Soft-launch" Bookings Without RERA Number',
+            body: 'Selling or marketing unapproved real estate projects without an active RERA registration is strictly illegal under Section 3 of RERA Act 2016.',
+          },
+          {
+            title: 'Asymmetrical Penalty Clauses in Builder-Buyer Agreements',
+            body: 'Agreements charging buyers 18% interest for payment delays but offering only ₹5/sq.ft (approx 2%–3%) to buyers for possession delays. RERA mandates equal interest rates for both parties.',
+          },
+          {
+            title: 'Taking Possession on "Fit-out" Without Occupancy Certificate (OC)',
+            body: 'Moving into a flat on an informal fit-out possession before the developer receives the official Occupancy Certificate is legally hazardous and renders the property un-registrable.',
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'What is RERA and why is it crucial for home buyers?',
+        answer:
+          'The Real Estate (Regulation and Development) Act, 2016 (RERA) protects home buyers against project delays, false marketing, and fund diversion. It mandates that developers deposit 70% of buyer collections into a dedicated escrow account for construction, quote prices strictly on carpet area, and rectify construction defects free of cost for 5 years.',
+      },
+      {
+        question: 'What is the ideal payment plan for under-construction property?',
+        answer:
+          'A Construction-Linked Plan (CLP) is the safest payment structure. In a CLP, loan disbursements and installments are released only when specific construction milestones (e.g. casting of 5th floor slab, brickwork, plaster) are certified by an architect.',
+      },
+      {
+        question: 'What is the difference between an Occupancy Certificate (OC) and a Completion Certificate (CC)?',
+        answer:
+          'A Completion Certificate (CC) certifies that the builder constructed the project in accordance with approved building plans. An Occupancy Certificate (OC) certifies that the building complies with all health, sanitation, and safety norms and is officially certified safe for human habitation. You cannot legally register a flat without an OC.',
+      },
+      {
+        question: 'How much total cash reserve do I need before booking a home?',
+        answer:
+          'You should hold at least 25% to 30% of the property value in liquid funds. This covers the mandatory 10%–20% loan down payment, 6%–8% stamp duty and registration fees, 5% GST (if under-construction), society club/IFMS corpus charges, and basic interior costs.',
+      },
+      {
+        question: 'Can a builder change the layout plan without buyer consent?',
+        answer:
+          'No. Under Section 14 of RERA, a developer cannot make any additions or alterations to sanctioned building plans and common areas without the prior written consent of at least two-thirds (66.7%) of all allottees in the project.',
+      },
+    ],
+  },
+
+  // ─── Title Search & Encumbrance Check ──────────────────────────────────
+  'title-search': {
+    intro: {
+      heading: 'Property Title Verification & 30-Year Chain-of-Title Audit',
+      paragraphs: [
+        'In India, land records operate under the principle of "presumptive title" (the registration of a sale deed registers the transaction, not the absolute ownership title guaranteed by the state). Therefore, verifying that the seller has an unblemished, legally marketable title is the buyer’s sole legal responsibility.',
+        'A comprehensive Title Search traces the complete chain of ownership across the past 30 years to ensure that previous owners transferred title legitimately, that all original title deeds are accounted for, and that no undisclosed mortgages, pending litigations, or ancestral inheritance claims encumber the property.',
+        'Use this tool to generate an instant title risk assessment and commission a certified 30-Year Title Due Diligence Report from experienced real estate advocates.',
+      ],
+    },
+    sections: [
+      {
+        id: 'title-chain-importance',
+        heading: 'Why a 30-Year Chain of Title is Legally Required',
+        icon: 'history_edu',
+        paragraphs: [
+          'Under the Limitation Act, 1963, the statutory limitation period for filing suits concerning government claims and adverse possession claims on immovable property is 30 years. A thorough title search must examine every registered transaction spanning three decades.',
+        ],
+        bullets: [
+          {
+            title: 'Original Mother Deed Verification',
+            body: 'Examining the initial government allotment, patta, or conveyance deed from the development authority (NOIDA, YEIDA, DDA, HUDA) to the first owner.',
+          },
+          {
+            title: 'Unbroken Sequence of Conveyance Deeds',
+            body: 'Ensuring there are no missing links or unregistered General Power of Attorney (GPA) transfers between successive owners.',
+          },
+          {
+            title: 'Encumbrance Certificate (Form 15 & Form 16)',
+            body: 'Verifying with the Sub-Registrar that no mortgages, court attachments, or long-term leaseholds are registered against the property.',
+          },
+          {
+            title: 'Revenue Records & Mutation Extract (Jamabandi / Khata)',
+            body: 'Confirming that the seller’s name is formally updated in municipal and revenue records for property tax assessment.',
+          },
+        ],
+      },
+      {
+        id: 'common-title-defects',
+        heading: 'Frequent Title Defects Uncovered in NCR',
+        icon: 'gavel',
+        table: {
+          caption: 'High-Risk Title Flaws & Legal Ramifications',
+          headers: ['Title Defect', 'How It Happens', 'Risk to Buyer'],
+          rows: [
+            ['Equitable Bank Mortgage', 'Owner took loan by depositing original deeds; sells on duplicate copies', 'Bank can seize and auction the property under SARFAESI Act'],
+            ['Undivided Coparcenary Rights', 'Ancestral property sold without consent of all legal heirs or minor children', 'Excluded heirs can file a partition suit within 12 years to void sale'],
+            ['Unauthorized GPA Sale', 'Sale executed solely on General Power of Attorney without registered Sale Deed', 'Supreme Court (Suraj Lamp case) ruled GPA is not a valid title transfer'],
+            ['Authority Dues / Demolition Notice', 'Unapproved structural changes or unpaid lease rent to NOIDA/YEIDA', 'Authority can cancel the allotment or seal the premises'],
+          ],
+        },
+      },
+    ],
+    faqs: [
+      {
+        question: 'What is a Title Search Report in real estate?',
+        answer:
+          'A Title Search Report is a formal legal due diligence document prepared by an advocate after searching the jurisdictional Sub-Registrar records and municipal registers for 13 to 30 years. It verifies whether the seller holds a clear, marketable title free from mortgages, liens, and court disputes.',
+      },
+      {
+        question: 'What is an Encumbrance Certificate (EC)?',
+        answer:
+          'An Encumbrance Certificate issued by the Sub-Registrar Office documents all registered financial and legal transactions on a property over a specified period. Form 15 lists all registered sale deeds, mortgages, and charges, while Form 16 (Nil Encumbrance Certificate) confirms no transactions are registered.',
+      },
+      {
+        question: 'What should I do if the original title deed is lost?',
+        answer:
+          'If the seller lost the original title deed, they must: (1) Lodge a police First Information Report (FIR), (2) Publish public loss notices in two leading newspapers (English and regional language), (3) Obtain a certified copy from the Sub-Registrar, and (4) Execute a registered indemnity bond in favor of the buyer.',
+      },
+      {
+        question: 'Does a bank home loan approval guarantee a clear title?',
+        answer:
+          'While banks conduct their own legal audit before approving loans, bank empanelled lawyers work to protect the bank’s collateral interest, not the buyer’s holistic legal position. Conducting independent buyer-side title verification is always recommended.',
+      },
+    ],
+  },
+
+  // ─── Litigation Search ─────────────────────────────────────────────────
+  'litigation-search': {
+    intro: {
+      heading: 'Court Litigation, NCLT Insolvency & Dispute Due Diligence',
+      paragraphs: [
+        'A property may appear physically complete and possess clean-looking paperwork, yet be embroiled in a silent court dispute, debt recovery tribunal proceeding, or developer insolvency case that freezes ownership transfers indefinitely.',
+        'Under the doctrine of "Lis Pendens" (Section 52 of the Transfer of Property Act, 1882), any property transaction executed while a court suit is pending is legally subordinate to the final court judgment. If the seller loses the lawsuit, the buyer loses their entire ownership claim.',
+        'Our Litigation Search engine and advocate network screens High Courts, District Courts, State RERA Benches, NCLT (National Company Law Tribunal), and NCDRC (Consumer Forum) to detect disputes before you hand over any advance token.',
+      ],
+    },
+    sections: [
+      {
+        id: 'court-jurisdictions',
+        heading: 'Tribunals and Courts Screened in Due Diligence',
+        icon: 'balance',
+        bullets: [
+          {
+            title: '1. National Company Law Tribunal (NCLT / IBC)',
+            body: 'Checking if financial creditors or home buyer associations have initiated Corporate Insolvency Resolution Process (CIRP) against the developer.',
+          },
+          {
+            title: '2. State RERA Authorities & Appellate Tribunals',
+            body: 'Searching non-compliance recovery certificates (RC), project deregistration orders, and penalty proceedings on UP-RERA and HRERA portals.',
+          },
+          {
+            title: '3. High Court & District Civil Courts',
+            body: 'Searching e-Courts records for injunction orders, land acquisition challenges, specific performance suits, and partition disputes.',
+          },
+          {
+            title: '4. Debt Recovery Tribunals (DRT / SARFAESI)',
+            body: 'Screening bank recovery notices and attachment orders on project land or individual inventory.',
+          },
+        ],
+      },
+      {
+        id: 'nclt-risks',
+        heading: 'Understanding NCLT Insolvency Risks for Home Buyers',
+        icon: 'crisis_alert',
+        paragraphs: [
+          'Under the Insolvency and Bankruptcy Code (IBC), 2016, home buyers are recognized as "financial creditors in a class". However, if an insolvency application is admitted against a builder, a statutory moratorium immediately takes effect: all ongoing construction halts, bank accounts freeze, and control passes to an Interim Resolution Professional (IRP).',
+          'Purchasing a flat in an NCLT-admitted project without Resolution Professional clearance is legally invalid and leaves the buyer with no immediate possession rights.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'What is Lis Pendens in property transactions?',
+        answer:
+          'Lis Pendens (Section 52, Transfer of Property Act) states that transfer of property under active litigation cannot prejudice the rights of any party under the court decree. If you buy a property involved in an active lawsuit, you are bound by whatever judgment the court delivers, even if you were unaware of the suit.',
+      },
+      {
+        question: 'How do I check if a builder has cases in NCLT?',
+        answer:
+          'You can search the official NCLT portal (nclt.gov.in) and IBBI portal (ibbi.gov.in) using the builder’s registered company name and Corporate Identification Number (CIN) to verify whether any Section 7 or Section 9 CIRP petitions are admitted.',
+      },
+      {
+        question: 'Can a property with a pending RERA complaint be sold?',
+        answer:
+          'Yes, unless the RERA authority has issued an explicit interim restraining order or Attachment Order on the specific unit or bank accounts of the promoter.',
+      },
+      {
+        question: 'What is a Recovery Certificate (RC) issued by RERA?',
+        answer:
+          'When a promoter fails to refund money or pay delay compensation ordered by RERA, the authority issues a Recovery Certificate to the District Magistrate (DM) to recover the amount as arrears of land revenue through bank account attachment or property auction.',
+      },
+    ],
+  },
+
+  // ─── Property Legal Services ───────────────────────────────────────────
+  'property-legal-services': {
+    intro: {
+      heading: 'Comprehensive Real Estate Legal Advisory & Drafting Hub',
+      paragraphs: [
+        'Real estate documentation requires meticulous legal precision. A single ambiguous clause in a Builder-Buyer Agreement or an improperly stamped Power of Attorney can trigger years of litigation and massive financial liabilities.',
+        'FiveX Growth Realty provides end-to-end legal support through a dedicated panel of specialized property advocates. We handle agreement drafting, conveyance deed vetting, Sub-Registrar execution, property mutation, and RERA grievance resolution.',
+        'Explore our transparent legal service packages below, request bespoke drafting, or schedule an immediate consultation with an advocate.',
+      ],
+    },
+    sections: [
+      {
+        id: 'service-packages',
+        heading: 'Specialized Legal Services & Drafting Packages',
+        icon: 'assignment',
+        table: {
+          caption: 'Standard Real Estate Legal Service Packages & Turnaround Times',
+          headers: ['Service Package', 'Scope of Work', 'Deliverables', 'Standard Turnaround'],
+          rows: [
+            ['Agreement to Sale (ATS) Vetting', 'Clause-by-clause scrutiny of builder/seller agreement, penalty leveling, lock-in terms', 'Redlined draft with legal risk advisory note', '24 – 48 Hours'],
+            ['Sale Deed Drafting & Registration', 'Complete Sale/Conveyance Deed drafting, e-stamp calculation, Sub-Registrar appointment', 'Registered Sale Deed with physical assistance', '2 – 3 Working Days'],
+            ['30-Year Title Due Diligence', 'Search of Sub-Registrar records, Encumbrance Certificate, mutation check, encumbrance audit', 'Certified 30-Year Title Search Report', '3 – 5 Working Days'],
+            ['Property Mutation (Khata Transfer)', 'Filing mutation application with NOIDA/YEIDA/DDA/MCG, document submission, follow-up', 'Updated Mutation Certificate / Khata Extract', '15 – 25 Working Days'],
+            ['Gift Deed / Relinquishment Deed', 'Drafting family settlement deeds, e-stamping, and execution at Sub-Registrar', 'Registered transfer deed', '2 Working Days'],
+            ['RERA Complaint Filing & Representation', 'Drafting Form M / Form N complaints, evidence compilation, advocate representation', 'RERA case filing & hearing advocacy', 'Case Dependent'],
+          ],
+        },
+      },
+      {
+        id: 'difference-ats-sale-deed',
+        heading: 'Difference Between Agreement to Sale and Sale Deed',
+        icon: 'compare',
+        paragraphs: [
+          'An Agreement to Sale (ATS) is an agreement promising to transfer property in the future upon satisfaction of agreed terms (e.g. loan disbursement, possession). It creates a right to obtain another document.',
+          'A Sale Deed is the actual conveyance instrument that transfers absolute ownership rights from seller to buyer immediately upon registration at the Sub-Registrar Office.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Why do I need an independent lawyer when the builder provides standard agreements?',
+        answer:
+          'Builder-drafted agreements are inherently one-sided, often containing penal interest rates for buyer payment delays, clauses permitting builders to unilaterally alter layouts, extended grace periods, and restrictive refund terms. An independent advocate protects your interests and negotiates protective addendums.',
+      },
+      {
+        question: 'What is Property Mutation and why is it necessary after registration?',
+        answer:
+          'Registration of a Sale Deed establishes ownership between buyer and seller. Mutation (Khata / Dakhil Kharij) transfers the title in local municipal and revenue records for property tax billing and civic utilities. Without mutation, property tax receipts will continue in the previous owner’s name.',
+      },
+      {
+        question: 'Is a General Power of Attorney (GPA) valid for selling property in India?',
+        answer:
+          'No. In the landmark judgment Suraj Lamp & Industries v. State of Haryana (2011), the Supreme Court ruled that a General Power of Attorney is not an instrument of conveyance. Immovable property can only be lawfully transferred via a registered Sale Deed.',
+      },
+      {
+        question: 'How do I file a complaint in UP-RERA or HRERA for delayed possession?',
+        answer:
+          'Complaints are filed online on the respective state RERA portal under Form M (for delay compensation and possession) or Form N (before the Adjudicating Officer for refund with interest). Our legal team drafts the petition, computes compound delay interest, and represents you before the bench.',
+      },
+    ],
+  },
+
+  // ─── Escrow Services ───────────────────────────────────────────────────
+  'escrow-services': {
+    intro: {
+      heading: 'Tripartite Real Estate Digital Escrow Services',
+      paragraphs: [
+        'In traditional Indian real estate transactions, the buyer faces acute risk when handing over an initial advance token (typically 10% to 20% of property value) before title verification is complete or before the seller clears existing bank mortgages.',
+        'If the title turns out to be defective, or if the seller refuses to execute the sale, recovering the advance token requires lengthy civil litigation. Real Estate Escrow eliminates this vulnerability entirely.',
+        'Funds deposited by the buyer are held safely in a neutral, RBI-regulated Trustee Escrow Account. The money is only disbursed to the seller in structured milestones once predefined conditions (clean title report, bank NOC, registered Sale Deed) are independently certified.',
+      ],
+    },
+    sections: [
+      {
+        id: 'how-escrow-works',
+        heading: 'The 4-Step Escrow Workflow',
+        icon: 'account_tree',
+        bullets: [
+          {
+            title: '1. Tripartite Escrow Agreement',
+            body: 'Buyer, Seller, and the regulated Escrow Trustee sign a digital tripartite agreement defining exact release milestones and exit conditions.',
+          },
+          {
+            title: '2. Buyer Deposits Token / Consideration',
+            body: 'Buyer deposits the agreed consideration into the designated Escrow Account. Funds are safely held in trust and cannot be touched by either party.',
+          },
+          {
+            title: '3. Milestone Verification & Due Diligence',
+            body: 'Advocates verify title documents, obtain bank foreclosure letters, and ensure all conditions precedent are 100% satisfied.',
+          },
+          {
+            title: '4. Milestone Release to Seller',
+            body: 'Upon successful execution of the Sale Deed at the Sub-Registrar, the Escrow Trustee immediately releases the funds to the seller’s verified bank account.',
+          },
+        ],
+      },
+      {
+        id: 'escrow-benefits-table',
+        heading: 'Why Both Buyers and Sellers Benefit from Escrow',
+        icon: 'handshake',
+        table: {
+          caption: 'Escrow Protection Matrix for Buyers, Sellers & NRIs',
+          headers: ['Stakeholder', 'Key Risk Eliminated', 'Escrow Advantage'],
+          rows: [
+            ['Property Buyer', 'Loss of token advance if seller defaults or title fails', '100% money back guarantee if seller fails due diligence'],
+            ['Property Seller', 'Uncertainty of buyer payment or cheque bouncing at registry', 'Guaranteed payment certainty as funds are pre-deposited in escrow'],
+            ['NRI Buyer / Seller', 'Inability to physically oversee multi-stage payments across time zones', 'Completely digital, transparent cross-border milestone execution'],
+            ['Mortgaged Resale', 'Complex clearing of seller’s existing home loan before registry', 'Escrow directly pays off seller’s bank to obtain original title deeds'],
+          ],
+        },
+      },
+    ],
+    faqs: [
+      {
+        question: 'What is a Real Estate Escrow account in India?',
+        answer:
+          'An Escrow Account is a secure financial arrangement where a neutral third-party trustee (authorized by the Reserve Bank of India) holds property transaction funds in trust until both buyer and seller fulfill their mutual contractual conditions.',
+      },
+      {
+        question: 'What happens to my advance money if the property title fails due diligence?',
+        answer:
+          'If the property fails title verification, encumbrance checks, or if the seller fails to obtain bank NOCs within the agreed timeline, the Escrow Trustee automatically refunds 100% of the deposited funds back to the buyer’s bank account with zero forfeiture.',
+      },
+      {
+        question: 'Is real estate escrow legal and regulated in India?',
+        answer:
+          'Yes. Escrow services are fully governed under the Indian Contract Act, 1872 and operated through SEBI-registered trustees and RBI-scheduled commercial banks (such as ICICI Bank, Axis Bank, and Yes Bank). RERA also mandates project-level escrow accounts for developers.',
+      },
+      {
+        question: 'How much do escrow services cost?',
+        answer:
+          'Escrow fees typically range from 0.1% to 0.25% of the transaction value (or a transparent flat fee starting around ₹15,000 for standard residential transactions), which is often split equally between buyer and seller.',
+      },
+      {
+        question: 'Can NRIs use escrow for buying or selling property in India?',
+        answer:
+          'Yes. Escrow is especially popular among Non-Resident Indians (NRIs) because it allows secure milestone-based fund transfers complying with FEMA regulations, NRE/NRO account rules, and Section 195 TDS deductions without requiring physical presence.',
+      },
+    ],
+  },
 };
 
 export const getToolContent = (slug: string): ToolContent | undefined => toolContent[slug];
+

@@ -163,9 +163,17 @@ export const footerData = {
   ],
   tools: [
     { label: 'Buy vs Rent Calculator', href: '/tools/buy-vs-rent-calculator' },
+    { label: 'Stamp Duty Calculator', href: '/tools/stamp-duty-calculator' },
+    { label: 'Property Rates & Trends', href: '/tools/property-rates' },
+    { label: 'Price Heatmap', href: '/tools/price-heatmap' },
     { label: 'Online Property Valuation', href: '/tools/online-property-valuation' },
-    { label: 'Vastu Calculator', href: '/tools/vastu-calculator' },
+    { label: 'Home Buyer Guide', href: '/tools/buyer-guide' },
+    { label: 'Title Search & EC', href: '/tools/title-search' },
+    { label: 'Litigation Search', href: '/tools/litigation-search' },
+    { label: 'Property Legal Services', href: '/tools/property-legal-services' },
+    { label: 'Escrow Services', href: '/tools/escrow-services' },
     { label: 'Affordability Calculator', href: '/tools/affordability-calculator' },
+    { label: 'Vastu Calculator', href: '/tools/vastu-calculator' },
     { label: 'Rent Agreement', href: '/tools/rent-agreement' },
   ],
   legal: [
